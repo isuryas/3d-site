@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Janapachathram land parcels</title>
-<meta name="claude:search" content="Interactive 3D site map of two land parcels, 3 acres and 4.3 acres, for sale or joint venture at Janapachathram Koot Road near Chennai. Visitors orbit a scale model with roads, river and landmarks, pick a parcel, switch between aerial, top and road views, day and evening, and preview development ideas. Distances and nearby institutions follow below. Also: 3D plot layout, real estate site map, property viewer.">
+<title>Janapachathram land for sale</title>
+<meta name="claude:search" content="Real estate page for two land sites, 3 acres and 4.3 acres, for sale or joint venture at Janapachathram Koot Road near Chennai. Visitors explore a 3D scale model with roads, river and landmarks, choose a site, switch views, preview development ideas and send an enquiry that opens in WhatsApp. Distances and nearby institutions follow below. Also: 3D plot layout, property site map, real estate landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
@@ -80,6 +80,25 @@ h3{font-size:17px;font-weight:700;line-height:1.25}
 #said:empty{display:none}
 #manual{width:100%;font:16px/1.4 inherit;font-family:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px}
 
+dialog{border:0;padding:0;border-radius:12px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px #0b242580}
+dialog::backdrop{background:#0b2425b3}
+.sheet{padding:24px}
+dialog h2{font-size:30px}
+#enq-form,#e-done{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend,.f label{font-weight:600;padding:0;margin-bottom:6px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two label{position:relative;cursor:pointer}
+.two input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.two span{display:block;height:100%;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.25}
+.two b{display:block;font-size:21px;font-stretch:110%}
+.two :checked+span{background:var(--lime);border-color:#a8b83a;color:#122f30}
+.two :focus-visible+span{outline:3px solid var(--bar);outline-offset:2px}
+.f input,.f textarea{display:block;width:100%;font:inherit;font-size:17px;color:inherit;background:var(--field);border:1px solid light-dark(#7f9c96,#54807c);border-radius:8px;padding:9px 12px;min-height:46px;resize:vertical;caret-color:var(--bar)}
+.f [aria-invalid=true]{border-color:light-dark(#b3261e,#ff9d94)}
+.err{color:light-dark(#b3261e,#ff9d94);font-size:15px;margin-top:4px}
+.err:empty{display:none}
+.end{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
 .sec{padding-block:clamp(36px,5vw,68px)}
 .in{max-width:1240px;margin-inline:auto}
 .sec h2{font-size:clamp(28px,3.4vw,42px)}
@@ -116,9 +135,9 @@ aside{padding:22px max(16px,3vw) 32px}
 <body>
 <div class="first">
 <header class="pad">
-<div><h1>3 and 4.3 acre land parcels at Janapachathram Koot Road</h1>
+<div><h1>Prime 3 and 4.3 acre land at Janapachathram Koot Road</h1>
 <p>For sale or joint venture, near the Chennai–Kolkata National Highway</p></div>
-<div class="pick" id="pick" role="group" aria-label="Choose a parcel">
+<div class="pick" id="pick" role="group" aria-label="Choose a site">
 <button type="button" data-p="a" id="pick-a" aria-pressed="false"><b>3 acres</b>Tirupati Road side</button>
 <button type="button" data-p="b" id="pick-b" aria-pressed="true"><b>4.3 acres</b>Highway side</button>
 </div>
@@ -128,7 +147,7 @@ aside{padding:22px max(16px,3vw) 32px}
 <section id="stage" aria-label="3D site map">
 <div id="tags"></div>
 <div class="tools" id="views" role="group" aria-label="Camera view">
-<button type="button" data-v="both" aria-pressed="true">Both parcels</button>
+<button type="button" data-v="both" aria-pressed="true">Both sites</button>
 <button type="button" data-v="aerial" aria-pressed="false">3D aerial</button>
 <button type="button" data-v="top" aria-pressed="false">Top view</button>
 <button type="button" data-v="road" aria-pressed="false">Road view</button>
@@ -146,7 +165,7 @@ aside{padding:22px max(16px,3vw) 32px}
 <div id="wait" role="status">Building the 3D map</div>
 </section>
 
-<aside aria-label="Parcel details">
+<aside aria-label="Site details">
 <div><h2 id="p-name">4.3 acres</h2><p class="deal">Available for sale or joint venture</p></div>
 <dl id="p-facts"></dl>
 <div><h3>See what could be built</h3>
@@ -158,9 +177,8 @@ aside{padding:22px max(16px,3vw) 32px}
 </div>
 <p class="note">Illustrations only. Actual use depends on zoning and approvals.</p></div>
 <div class="acts">
-<a class="btn main" id="wa" hidden>Enquire on WhatsApp</a>
-<button type="button" class="main" id="ask" aria-live="polite">Copy enquiry message</button>
-<button type="button" class="quiet" id="link" aria-live="polite">Copy link to this parcel</button>
+<button type="button" class="main" id="ask" aria-haspopup="dialog">Send enquiry</button>
+<button type="button" class="quiet" id="link" aria-live="polite">Copy link</button>
 <p class="note" id="said" role="status"></p>
 <textarea id="manual" rows="4" readonly hidden aria-label="Text to copy"></textarea>
 </div>
@@ -180,15 +198,35 @@ aside{padding:22px max(16px,3vw) 32px}
 <div class="cols" id="edu"></div>
 </div></section>
 </main>
-<footer class="pad"><div class="in"><p>The 3D map is a schematic drawn from the site brochure. It is not to scale, and parcel boundaries, buildings and fields are indicative. Distances and travel times are approximate. Check title, survey and approvals before any transaction.</p></div></footer>
+<dialog id="enq" aria-labelledby="e-title"><div class="sheet">
+<form id="enq-form" novalidate>
+<h2 id="e-title">Send enquiry</h2>
+<fieldset><legend>Confirm the site</legend><div class="two">
+<label><input type="radio" name="e-site" id="e-site-a" value="a"><span><b>3 acres</b>Tirupati Road side</span></label>
+<label><input type="radio" name="e-site" id="e-site-b" value="b" checked><span><b>4.3 acres</b>Highway side</span></label>
+</div></fieldset>
+<div class="f"><label for="e-name">Name</label><input id="e-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name-err"><p class="err" id="e-name-err" role="alert"></p></div>
+<div class="f"><label for="e-tel">Mobile number</label><input id="e-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="e-tel-err"><p class="err" id="e-tel-err" role="alert"></p></div>
+<div class="f"><label for="e-msg">Message (optional)</label><textarea id="e-msg" name="message" rows="3" maxlength="600"></textarea></div>
+<p class="note">Submit opens WhatsApp with these details filled in. Press send there to reach us.</p>
+<div class="end"><button type="button" data-close>Cancel</button><a class="btn main" id="e-send" href="https://wa.me/919976760824" target="_blank" rel="noopener">Submit</a></div>
+</form>
+<div id="e-done" hidden>
+<h2>Finish in WhatsApp</h2>
+<p>Your enquiry is filled in. Press send in WhatsApp to deliver it.</p>
+<p class="note">WhatsApp didn't open? Try again, or message <span style="white-space:nowrap">+91 99767 60824</span>.</p>
+<div class="end"><button type="button" data-close>Close</button><a class="btn main" id="e-again" href="https://wa.me/919976760824" target="_blank" rel="noopener">Open WhatsApp</a></div>
+</div>
+</div></dialog>
+<footer class="pad"><div class="in"><p>The 3D map is a schematic drawn from the site brochure. It is not to scale, and site boundaries, buildings and fields are indicative. Distances and travel times are approximate. Check title, survey and approvals before any transaction.</p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
 /* ---------- Edit these ---------- */
-const CONTACT_WHATSAPP = '';   // e.g. '919876543210' (country code, digits only) turns on the WhatsApp button
-const SHARE_URL = 'https://claude.ai/artifact/WBLfWKe3V2GtAyCjJVgHHK';          // the page's public address, used by "Copy link to this parcel"
+const CONTACT_WHATSAPP = '919976760824';   // enquiries open in WhatsApp to this number (country code, digits only)
+const SHARE_URL = 'https://claude.ai/artifact/WBLfWKe3V2GtAyCjJVgHHK';          // the page's public address, used by "Copy link"
 /* -------------------------------- */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -220,16 +258,35 @@ function panel(){
   press($$('#pick button'), b => b.dataset.p === cur);
   press($$('#ideas button'), b => b.dataset.i === ideas[cur]);
   $('#said').textContent = ''; $('#manual').hidden = true;
-  if (CONTACT_WHATSAPP){ const w = $('#wa'); w.hidden = false; w.target = '_blank'; w.rel = 'noopener'; w.href = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(message())}`; $('#ask').className = 'quiet'; }
 }
-const message = () => `Hello, I am interested in the ${PLOTS[cur].name} land parcel at Janapachathram Koot Road, for sale or joint venture. Please share the price, survey details and a time for a site visit.`;
 const link = () => (SHARE_URL || location.href.split('#')[0]) + '#' + PLOTS[cur].hash;
 async function copy(btn, text, ok){
   const was = btn.dataset.t = btn.dataset.t || btn.textContent;
   try { await navigator.clipboard.writeText(text); $('#said').textContent = ''; $('#manual').hidden = true; btn.textContent = ok; clearTimeout(btn.tm); btn.tm = setTimeout(() => btn.textContent = was, 2200); }
   catch { const m = $('#manual'); m.value = text; m.hidden = false; m.focus(); m.select(); m.scrollIntoView({block:'nearest'}); $('#said').textContent = 'Select the text below and copy it.'; }
 }
-$('#ask').onclick = () => copy($('#ask'), message(), 'Enquiry message copied');
+/* enquiry popup: the submit link carries the filled-in WhatsApp message */
+const dlg = $('#enq'), form = $('#enq-form'), sendBtn = $('#e-send');
+const site = () => PLOTS[form.elements['e-site'].value];
+const enquiry = () => { const m = $('#e-msg').value.trim();
+  return `New land enquiry\n\nSite: ${site().name}, Janapachathram Koot Road\nName: ${$('#e-name').value.trim()}\nMobile: ${$('#e-tel').value.trim()}` + (m ? `\nMessage: ${m}` : ''); };
+const setLink = () => { sendBtn.href = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(enquiry())}`; };
+const bad = {
+  'e-name': v => v.trim().length < 2 && 'Enter your name.',
+  'e-tel': v => { const d = v.replace(/[\s().-]/g, ''); return !(/^(\+?91|0)?[6-9]\d{9}$/.test(d) || /^\+(?!91)\d{8,15}$/.test(d)) && 'Enter a 10-digit mobile number, or start with + and the country code.'; }
+};
+function check(id){ const e = $('#' + id), m = bad[id](e.value) || ''; $('#' + id + '-err').textContent = m; e.setAttribute('aria-invalid', !!m); return !m; }
+function finished(yes){ form.hidden = yes; $('#e-done').hidden = !yes; }
+$('#ask').onclick = () => { finished(false); form.elements['e-site'].value = cur; setLink(); dlg.showModal(); $('#e-name').focus(); };
+form.oninput = e => { setLink(); if (e.target.getAttribute('aria-invalid') === 'true') check(e.target.id); };
+form.onchange = e => { if (e.target.name === 'e-site') select(e.target.value); setLink(); };
+form.onsubmit = e => e.preventDefault();
+form.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); sendBtn.click(); } };
+sendBtn.onclick = e => { const wrong = Object.keys(bad).filter(id => !check(id))[0];
+  if (wrong) { e.preventDefault(); $('#' + wrong).focus(); return; }
+  setLink(); $('#e-again').href = sendBtn.href; setTimeout(() => { finished(true); $('#e-again').focus(); }, 300); };
+$$('[data-close]').forEach(b => b.onclick = () => dlg.close());
+dlg.onpointerdown = e => { if (e.target === dlg) dlg.close(); };
 $('#link').onclick = () => copy($('#link'), link(), 'Link copied');
 function select(id, view = 'aerial', push = true){
   cur = id; panel();
@@ -243,7 +300,7 @@ addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== cur)
 cur = fromHash() || 'b'; panel();
 
 try { scene3d = build(); $('#wait').hidden = true; if (fromHash()) scene3d.go('aerial'); }
-catch (e) { console.error(e); $('#wait').textContent = 'The 3D map needs WebGL, which this browser has turned off. Parcel details and distances are still shown on this page.'; }
+catch (e) { console.error(e); $('#wait').textContent = 'The 3D map needs WebGL, which this browser has turned off. Site details and distances are still shown on this page.'; }
 
 function build(){
   const T = THREE, stage = $('#stage'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -260,7 +317,7 @@ function build(){
   renderer.setPixelRatio(dpr); renderer.outputEncoding = T.sRGBEncoding;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   const cv = renderer.domElement; stage.prepend(cv); cv.tabIndex = 0;
-  cv.setAttribute('role','img'); cv.setAttribute('aria-label','3D model of the two parcels, roads, river and landmarks. Arrow keys rotate, plus and minus zoom.');
+  cv.setAttribute('role','img'); cv.setAttribute('aria-label','3D model of the two land sites, roads, river and landmarks. Arrow keys rotate, plus and minus zoom.');
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(38, 1, 2, 1200);
   const hemi = new T.HemisphereLight(0xffffff, 0x7d9a6a, .7), sun = new T.DirectionalLight(0xffffff, 1);
   sun.castShadow = true; sun.shadow.mapSize.setScalar(small ? 2048 : 4096); sun.shadow.bias = -.0006; sun.shadow.normalBias = .12;
@@ -329,7 +386,7 @@ function build(){
   // bridge
   nh.forEach((p,i) => { if (p.z>at(topE,p.x)-1.5 && p.z<at(botE,p.x)+1.5){ const n=norm(nh,i), r=Math.atan2(n.x,n.z)+Math.PI/2; P.add('box',p.x,-.75,p.z,nhW+.9,.85,.7,r,'#d9d6c8'); for(const s of[-1,1]) P.add('box',p.x+n.x*s*3,.1,p.z+n.z*s*3,.25,.7,.62,r,'#f4f1e6'); if(i%9===0) P.add('box',p.x,-4,p.z,nhW,3.3,.9,r,'#bdb9a8'); } });
 
-  /* parcels: brochure outlines, sized so 3 : 4.3 acres holds */
+  /* sites: brochure outlines, sized so 3 : 4.3 acres holds */
   const quad = (px,k) => { const cx=px.reduce((s,p)=>s+p[0],0)/4, cy=px.reduce((s,p)=>s+p[1],0)/4; return px.map(([x,y])=>W(cx+(x-cx)*k,cy+(y-cy)*k)); };
   const plots = {a:{q:quad([[231,652],[322,630],[322,735],[243,749]],.97)}, b:{q:quad([[530,524],[626,502],[626,612],[543,628]],1.1)}};
   const inPoly = (q,x,z) => { let c=false; for(let i=0,j=q.length-1;i<q.length;j=i++) if((q[i].z>z)!==(q[j].z>z) && x<(q[j].x-q[i].x)*(z-q[i].z)/(q[j].z-q[i].z)+q[i].x) c=!c; return c; };
@@ -402,7 +459,7 @@ function build(){
   { const o=new T.Object3D(), m=new T.InstancedMesh(new T.CircleGeometry(2.3,20).rotateX(-Math.PI/2),lampGlow,discs.length); discs.forEach(([x,z],i)=>{o.position.set(x,.34,z);o.updateMatrix();m.setMatrixAt(i,o.matrix);}); m.frustumCulled=false; scene.add(m); }
   P.done();
 
-  /* development ideas, laid out in each parcel's own frame */
+  /* development ideas, laid out in each site's own frame */
   const Y=.45;
   for(const id in plots){ const p=plots[id]; p.ideas={}; for(const kind of ['open','villas','flats','sheds']){ const g=new T.Group(), q=new Pool(g), r=p.rot, k=id==='b'?1.18:1; g.visible=kind==='open'; g.position.y=Y; p.ideas[kind]=g; scene.add(g);
       const put=(s,u,v,y,w,h,d,c,a=0)=>{const t=p.at(u,v); q.add(s,t.x,y,t.z,w,h,d,r+a,c); return t;};
@@ -471,7 +528,7 @@ function build(){
   const zoom=k=>{ fly=null; const d=cam.position.clone().sub(ctl.target); d.setLength(Math.min(380,Math.max(14,d.length()*k))); fly={t:0,p0:cam.position.clone(),t0:ctl.target.clone(),to:ctl.target.clone(),pos:ctl.target.clone().add(d),quick:true}; };
   $('#zin').onclick=()=>zoom(.72); $('#zout').onclick=()=>zoom(1.38);
   cv.addEventListener('keydown',e=>{ const s=new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)), k=e.key; if(k==='ArrowLeft')s.theta-=.12;else if(k==='ArrowRight')s.theta+=.12;else if(k==='ArrowUp')s.phi=Math.max(.05,s.phi-.08);else if(k==='ArrowDown')s.phi=Math.min(1.45,s.phi+.08);else if(k==='+'||k==='=')return zoom(.8);else if(k==='-')return zoom(1.25);else return; e.preventDefault(); fly=null; cam.position.copy(ctl.target).add(new T.Vector3().setFromSpherical(s)); });
-  // click a parcel
+  // click a site
   const ray=new T.Raycaster(), m2=new T.Vector2(); let dn=null;
   const over=e=>{ const b=cv.getBoundingClientRect(); m2.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2); ray.setFromCamera(m2,cam); return ray.intersectObjects(hits)[0]?.object.userData.id; };
   cv.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]); cv.addEventListener('pointerup',e=>{ if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6){ const id=over(e); if(id) select(id); } dn=null; });
@@ -505,5 +562,6 @@ function build(){
 }
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
